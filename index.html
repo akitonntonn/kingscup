@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>bar & King's Cup</title>
+    <link rel="stylesheet" href="style.css?v=20260628-7" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section id="setupScreen" class="screen screen-active setup-screen">
+        <div class="brand-block">
+          <p class="eyebrow">Shinsaibashi private bar game</p>
+          <h1>bar & King's Cup</h1>
+          <p class="lead">54枚の山札を一人ずつ引いて、今夜のルールを美しくめくる。</p>
+        </div>
+
+        <form id="setupForm" class="setup-panel">
+          <div class="field-row">
+            <label for="playerCount">プレイヤー人数</label>
+            <div class="stepper">
+              <button type="button" id="decreasePlayers" aria-label="人数を減らす">-</button>
+              <input id="playerCount" type="number" min="1" max="12" value="4" inputmode="numeric" />
+              <button type="button" id="increasePlayers" aria-label="人数を増やす">+</button>
+            </div>
+          </div>
+
+          <div id="playerNameFields" class="name-grid" aria-live="polite"></div>
+
+          <button class="primary-button" type="submit">ゲームを始める</button>
+        </form>
+      </section>
+
+      <section id="gameScreen" class="screen game-screen" aria-live="polite">
+        <header class="game-header">
+          <div>
+            <p class="eyebrow">bar & King's Cup</p>
+            <h2>今のプレイヤー</h2>
+          </div>
+          <button id="resetButton" class="icon-button" type="button" aria-label="リセット">Reset</button>
+        </header>
+
+        <section class="player-marquee">
+          <span id="currentPlayerName">Player 1</span>
+        </section>
+
+        <section class="table-layout">
+          <article class="card-zone">
+            <div id="cardStage" class="card-stage">
+              <div id="drawnCard" class="playing-card">
+                <div class="card-face card-back">
+                  <span>bar</span>
+                  <strong>&</strong>
+                  <span>King's Cup</span>
+                </div>
+                <div class="card-face card-front">
+                  <span id="cardCornerTop" class="corner top"></span>
+                  <div class="card-center">
+                    <span id="cardRank" class="rank">?</span>
+                    <span id="cardSuit" class="suit">?</span>
+                  </div>
+                  <span id="cardCornerBottom" class="corner bottom"></span>
+                </div>
+              </div>
+            </div>
+
+            <div id="roundSummary" class="round-summary">
+              <span id="summaryKicker">Next pour</span>
+              <strong id="summaryTitle">カードを引く</strong>
+              <p id="summaryText">お題はここにも表示されます。</p>
+            </div>
+
+            <button id="drawButton" class="draw-button" type="button">カードを引く</button>
+            <p id="deckStatus" class="deck-status">残り 54 枚</p>
+          </article>
+
+          <article class="rule-board">
+            <p id="ruleKicker" class="rule-kicker">最初のカードをお待ちしています</p>
+            <h3 id="ruleTitle">山札をめくる</h3>
+            <p id="ruleText">カードを引くと、数字・マーク・お題がここに表示されます。</p>
+            <p id="specialNotice" class="special-notice"></p>
+          </article>
+        </section>
+
+        <section class="status-grid">
+          <article>
+            <span>相棒</span>
+            <strong id="partnerStatus">未設定</strong>
+          </article>
+          <article>
+            <span>Question Master</span>
+            <strong id="questionMasterStatus">未設定</strong>
+          </article>
+          <article>
+            <span>King</span>
+            <strong id="kingCountStatus">0 / 4</strong>
+          </article>
+          <article>
+            <span>Joker</span>
+            <strong id="jokerCountStatus">0 / 2</strong>
+          </article>
+        </section>
+
+        <section class="history-section">
+          <div class="section-heading">
+            <h3>引いたカード履歴</h3>
+            <span id="historyCount">0</span>
+          </div>
+          <ol id="historyList" class="history-list"></ol>
+        </section>
+      </section>
+    </main>
+
+    <footer class="footer-mark">bar & ~and~</footer>
+
+    <div id="toast" class="toast" role="status" aria-live="assertive"></div>
+    <div id="impactOverlay" class="impact-overlay" aria-live="assertive">
+      <span id="impactKicker">Special</span>
+      <strong id="impactText">ショットをグイ</strong>
+    </div>
+
+    <script src="script.js?v=20260628-7"></script>
+  </body>
+</html>
